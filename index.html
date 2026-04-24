@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QC Inspection Form</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f5f7fa;color:#2c3e50;font-size:16px;line-height:1.5;padding-bottom:80px;-webkit-text-size-adjust:100%}
+
+/* SAFARI INSTRUCTION BANNER - visible by default, hidden by JS */
+#safari-banner{background:#fff3cd;border-bottom:3px solid #ffc107;padding:28px 20px;text-align:center;font-family:-apple-system,sans-serif}
+#safari-banner.js-ready{display:none}
+#safari-banner h2{font-size:20px;font-weight:800;color:#856404;margin:0 0 12px}
+#safari-banner p{font-size:15px;color:#664d03;margin:0 0 14px;line-height:1.5}
+#safari-banner .steps{background:#fff;border-radius:12px;padding:16px;text-align:left;max-width:360px;margin:0 auto}
+#safari-banner .steps p{font-size:15px;color:#2c3e50;margin:0 0 10px}
+#safari-banner .steps p:last-child{margin:0}
+
+.header{background:linear-gradient(135deg,#1a3a5c,#2e5f8a);color:#fff;padding:18px 16px;text-align:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.header h1{font-size:18px;font-weight:700;letter-spacing:.5px}
+.header p{font-size:13px;opacity:.85;margin-top:4px}
+.container{max-width:600px;margin:0 auto;padding:12px}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card h2{font-size:17px;font-weight:700;color:#1a3a5c;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #e8ecf1}
+label{display:block;font-size:14px;font-weight:600;color:#4a5568;margin-bottom:6px}
+input[type="text"],input[type="date"],textarea{width:100%;padding:12px;border:1.5px solid #d1d8e0;border-radius:8px;font-size:16px;color:#2c3e50;background:#fff;transition:border-color .2s}
+select{width:100%;padding:14px 12px;border:1.5px solid #d1d8e0;border-radius:8px;font-size:16px;color:#2c3e50;background:#fff;min-height:50px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#2e86de;box-shadow:0 0 0 3px rgba(46,134,222,.15)}
+textarea{resize:vertical;min-height:70px}
+.form-group{margin-bottom:16px}
+
+/* Level buttons */
+.level-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.level-btn{padding:16px 10px;border:2px solid #d1d8e0;border-radius:10px;background:#fff;font-size:14px;font-weight:600;color:#1a3a5c;cursor:pointer;text-align:center;min-height:56px;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none}
+.level-btn.active{background:#1a3a5c;border-color:#1a3a5c;color:#fff}
+
+.question-row{padding:12px 0;border-bottom:1px solid #f0f2f5}
+.question-row:last-child{border-bottom:none}
+.question-text{font-size:15px;color:#2c3e50;margin-bottom:8px}
+.question-number{display:inline-block;background:#e8ecf1;color:#4a5568;font-size:12px;font-weight:700;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;margin-right:8px}
+.btn-group{display:flex;gap:8px}
+.btn-yes,.btn-no,.btn-na{flex:1;padding:12px;border:2px solid #d1d8e0;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;text-align:center;background:#fff;min-height:48px;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none}
+.btn-yes.active{background:#27ae60;border-color:#27ae60;color:#fff}
+.btn-no.active{background:#e74c3c;border-color:#e74c3c;color:#fff}
+.btn-na.active{background:#95a5a6;border-color:#95a5a6;color:#fff}
+.negative-fields{display:none;margin-top:10px;padding:12px;background:#fef5f5;border-radius:8px;border:1px solid #f5c6cb}
+.negative-fields.show{display:block}
+.photo-btn{display:inline-flex;align-items:center;gap:6px;padding:12px 16px;background:#fff;border:1.5px dashed #2e86de;border-radius:8px;color:#2e86de;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:8px;min-height:48px;-webkit-tap-highlight-color:transparent}
+.photo-preview{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.photo-preview img{width:80px;height:80px;object-fit:cover;border-radius:6px;border:1px solid #d1d8e0}
+.photo-preview .photo-item{position:relative}
+.photo-preview .photo-time{font-size:10px;color:#7f8c8d;text-align:center;margin-top:2px}
+.photo-preview .remove-photo{position:absolute;top:-6px;right:-6px;width:22px;height:22px;background:#e74c3c;color:#fff;border:none;border-radius:50%;font-size:14px;cursor:pointer;line-height:22px;text-align:center}
+.score-display{text-align:center;padding:20px}
+.score-circle{width:100px;height:100px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:#fff;margin-bottom:8px}
+.score-label{font-size:14px;color:#7f8c8d}
+.btn-primary{display:block;width:100%;padding:14px;background:#2e86de;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px;min-height:50px;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none}
+.btn-success{background:#27ae60}
+.btn-secondary{background:#7f8c8d}
+.btn-danger{background:#e74c3c}
+.btn-warning{background:#f39c12}
+.btn-whatsapp{background:#25D366}
+.completed-list{list-style:none}
+.completed-list li{display:flex;justify-content:space-between;align-items:center;padding:12px;background:#f0f7ff;border-radius:8px;margin-bottom:8px;font-size:14px}
+.completed-list li .space-score{font-weight:700;padding:4px 10px;border-radius:12px;color:#fff;font-size:13px}
+.completed-list li .remove-btn{background:none;border:none;color:#e74c3c;font-size:20px;cursor:pointer;padding:4px 8px;min-width:36px;min-height:36px}
+.signature-area{position:relative}
+.signature-canvas{width:100%;height:150px;border:1.5px solid #d1d8e0;border-radius:8px;touch-action:none;cursor:crosshair;background:#fafbfc}
+.signature-actions{display:flex;gap:8px;margin-top:8px}
+.signature-actions button{padding:10px 16px;border-radius:6px;border:1px solid #d1d8e0;background:#fff;font-size:14px;cursor:pointer;min-height:44px;-webkit-appearance:none;appearance:none}
+.category-header{background:#e8ecf1;padding:10px 14px;border-radius:8px;margin:14px 0 8px;font-weight:700;color:#1a3a5c;font-size:14px;text-transform:uppercase;letter-spacing:.5px}
+.space-notes-section{margin-top:16px;padding-top:16px;border-top:2px solid #e8ecf1}
+.hidden{display:none!important}
+.float-counter{position:fixed;bottom:0;left:0;right:0;background:#1a3a5c;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;z-index:99;font-size:14px;box-shadow:0 -2px 8px rgba(0,0,0,.15)}
+.float-counter .count{font-weight:700;font-size:18px}
+.resume-banner{background:#fff3cd;border:1px solid #ffc107;border-radius:10px;padding:16px;margin-bottom:14px;text-align:center}
+.resume-banner p{font-size:14px;color:#856404;margin-bottom:10px}
+#js-status{background:#d4edda;border:2px solid #28a745;border-radius:10px;padding:14px;margin-bottom:14px;text-align:center;font-size:15px;font-weight:600;color:#155724;display:none}
+
+/* In-Progress card */
+.inprogress-item{display:flex;justify-content:space-between;align-items:center;padding:12px;background:#fff8e1;border:1px solid #ffe082;border-radius:8px;margin-bottom:8px;font-size:14px}
+.inprogress-item button{padding:8px 16px;background:#f39c12;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;min-height:40px;-webkit-appearance:none;appearance:none}
+
+/* General notes entries */
+.general-note-entry{padding:12px;background:#f8f9fa;border:1px solid #e8ecf1;border-radius:8px;margin-bottom:10px;position:relative}
+.general-note-entry .note-timestamp{font-size:11px;color:#7f8c8d;margin-bottom:6px}
+.general-note-entry .note-remove{position:absolute;top:8px;right:8px;background:#e74c3c;color:#fff;border:none;border-radius:50%;width:24px;height:24px;font-size:14px;cursor:pointer;line-height:24px;text-align:center;-webkit-appearance:none;appearance:none}
+.general-note-entry .note-photo-preview{margin-top:6px}
+.general-note-entry .note-photo-preview img{width:80px;height:80px;object-fit:cover;border-radius:6px;border:1px solid #d1d8e0}
+</style>
+</head>
+<body>
+
+<!-- INSTRUCTION BANNER: Always visible in HTML. JS hides it when running. -->
+<div id="safari-banner">
+  <h2>Open in Safari to use this form</h2>
+  <p>This file preview cannot run interactive forms.</p>
+  <div class="steps">
+    <p><strong>Step 1:</strong> Tap the <strong>Share</strong> button (square with arrow at bottom)</p>
+    <p><strong>Step 2:</strong> Tap <strong>"Open in Safari"</strong></p>
+    <p><strong>Step 3:</strong> The form will work fully in Safari</p>
+  </div>
+</div>
+
+<div class="header">
+  <h1>QUALITY CONTROL ASSURANCE REPORT</h1>
+  <p>M&T Bank Stadium &bull; ABM</p>
+</div>
+
+<div class="container">
+  <!-- JS Status - shown by JS to confirm it's working -->
+  <div id="js-status"></div>
+
+  <!-- Resume Banner -->
+  <div class="resume-banner hidden" id="resume-banner">
+    <p><strong>Previous inspection found!</strong><br>Saved progress from a previous session.</p>
+    <button type="button" class="btn-primary btn-success" style="display:inline-block;width:auto;padding:10px 24px" onclick="resumeProgress()">Resume</button>
+    <button type="button" class="btn-primary btn-danger" style="display:inline-block;width:auto;padding:10px 24px" onclick="clearSavedProgress()">Start Fresh</button>
+  </div>
+
+  <div id="inspection-form-wrapper">
+  <!-- Event Info -->
+  <div class="card">
+    <h2>Event Information</h2>
+    <div class="form-group">
+      <label>Event Name</label>
+      <input type="text" id="event-name" placeholder="e.g., Ravens vs Steelers, Concert">
+    </div>
+    <div class="form-group">
+      <label>Event Date</label>
+      <input type="date" id="event-date">
+    </div>
+    <div class="form-group">
+      <label>Inspector Name</label>
+      <input type="text" id="inspector-name" placeholder="Full name of inspector">
+    </div>
+  </div>
+
+  <!-- Level Selection - HARDCODED BUTTONS -->
+  <div class="card" id="level-card">
+    <h2>Select Level</h2>
+    <div class="level-grid" id="level-grid">
+      <button type="button" class="level-btn" onclick="selectLevel(0,this)">Building Exterior</button>
+      <button type="button" class="level-btn" onclick="selectLevel(1,this)">Service Level</button>
+      <button type="button" class="level-btn" onclick="selectLevel(2,this)">Main Concourse</button>
+      <button type="button" class="level-btn" onclick="selectLevel(3,this)">Club Level (200)</button>
+      <button type="button" class="level-btn" onclick="selectLevel(4,this)">Suite Level (300, 400)</button>
+      <button type="button" class="level-btn" onclick="selectLevel(5,this)">Upper Concourse</button>
+      <button type="button" class="level-btn" onclick="selectLevel(6,this)">Pressure Wash</button>
+      <button type="button" class="level-btn" onclick="selectLevel(7,this)">Level P</button>
+    </div>
+  </div>
+
+  <!-- Space Selection -->
+  <div class="card hidden" id="selection-card">
+    <h2 id="space-card-title">Select Space</h2>
+    <div class="form-group">
+      <select id="space-select" onchange="spaceChanged(this.value)">
+        <option value="">-- Select Space --</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- In-Progress Spaces -->
+  <div class="card hidden" id="inprogress-card">
+    <h2>In Progress (<span id="inprogress-count">0</span>)</h2>
+    <div id="inprogress-list"></div>
+  </div>
+
+  <!-- Questions -->
+  <div class="card hidden" id="questions-card">
+    <h2 id="space-title">Inspection Checklist</h2>
+    <div id="questions-container"></div>
+    <div class="space-notes-section">
+      <label>General Notes for this Space</label>
+      <div id="general-notes-container"></div>
+      <button type="button" class="btn-primary" style="background:#6c757d;margin-top:8px" onclick="addGeneralNote()">+ Add Note</button>
+    </div>
+  </div>
+
+  <!-- Score & Save -->
+  <div class="card hidden" id="score-card">
+    <div class="score-display">
+      <div class="score-circle" id="score-circle" style="background:#27ae60">100%</div>
+      <div class="score-label">Quality Score</div>
+    </div>
+    <button type="button" class="btn-primary btn-success" onclick="saveCurrentSpace()">Save Space & Inspect Next</button>
+    <button type="button" class="btn-primary btn-warning" style="margin-top:6px" onclick="pauseCurrentSpace()">Pause & Switch</button>
+  </div>
+
+  <!-- Completed Spaces -->
+  <div class="card hidden" id="completed-card">
+    <h2>Completed Inspections (<span id="completed-count">0</span>)</h2>
+    <ul class="completed-list" id="completed-spaces-list"></ul>
+    <!-- Signature - only shown here at the end -->
+    <div style="margin-top:16px;padding-top:16px;border-top:2px solid #e8ecf1" id="signature-section">
+      <h2 style="font-size:17px;font-weight:700;color:#1a3a5c;margin-bottom:10px">Inspector Signature</h2>
+      <p style="font-size:13px;color:#7f8c8d;margin-bottom:10px">Sign with your finger or mouse below when inspection is complete</p>
+      <div class="signature-area">
+        <canvas class="signature-canvas" id="signature-canvas" width="350" height="150"></canvas>
+        <div class="signature-actions">
+          <button type="button" onclick="clearSignature()">Clear Signature</button>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="btn-primary" onclick="showReport()" style="margin-top:12px">Generate Full Report</button>
+  </div>
+  </div>
+
+  </div>
+
+<!-- Report View - OUTSIDE container for full-width -->
+<div id="report-view"></div>
+
+<!-- Floating Counter -->
+<div class="float-counter" id="float-counter" style="display:none">
+  <span>Spaces done: <span class="count" id="float-count">0</span></span>
+  <button type="button" class="btn-primary" style="width:auto;margin:0;padding:8px 16px;font-size:13px" onclick="showReport()">Report</button>
+</div>
+
+<script>
+// ============================================================
+// IMMEDIATE: Hide safari banner, show status
+// ============================================================
+(function(){
+  var banner = document.getElementById('safari-banner');
+  if(banner) banner.classList.add('js-ready');
+  var status = document.getElementById('js-status');
+  if(status){ status.style.display='block'; status.textContent='Form is ready.'; setTimeout(function(){ status.style.display='none'; },3000); }
+})();
+
+// ============================================================
+// DATA
+// ============================================================
+
+// Base bathroom questions (no lotion, no feminine bags)
+var bathroomQBase = [
+  "Has the floor been swept?","Has the floor been mopped?","Are the sinks clean?","Are the toilets clean?",
+  "Are the doors clean?","Is the metal clean and polished?","Are the kickplates clean?",
+  "Are the nameplates outside the door clean?","Has the trash been taken out?","Has the recycling been taken out?",
+  "Have the trash and recycle cans been wiped clean?","Is the toilet paper stocked?","Are the paper towels stocked?",
+  "Is the soap stocked?","Are the toilet seat covers stocked?"
+];
+
+function getBathroomQ(spaceName, levelName) {
+  var qs = bathroomQBase.slice();
+  // Lotion: Service Level clubs, Club Level 200, Blackwing
+  var isServiceClub = (levelName === 'Service Level') && (spaceName === 'Raven Club' || spaceName === 'Trust Club' || spaceName === 'Legends Club' || spaceName === 'Champions Club');
+  var isClub200 = (levelName === 'Club Level (200)');
+  var isBlackwing = spaceName.toLowerCase().indexOf('blackwing') >= 0;
+  if (isServiceClub || isClub200 || isBlackwing) {
+    qs.push("Is the lotion stocked?");
+  }
+  // Feminine bags: only Female spaces
+  if (spaceName.toLowerCase().indexOf('female') >= 0) {
+    qs.push("Are the feminine hygiene bags stocked?");
+  }
+  return qs;
+}
+
+var trashAreaQ = ["Has the trash been picked up from the ground?","Are the trash cans empty with new liners?","Are the trash cans clean?"];
+var concourseQ = ["Has all trash been picked up?","Has the area been blown out?","Has the area been swept?","Are all trash cans empty with new liners?","Are all recycle cans empty?","Are the trash and recycle cans clean?"];
+var rampsStairsQ = ["Has all trash been picked up?","Has the area been blown out?","Has the area been swept?"];
+var officeQ = ["Has the carpet been vacuumed?","Have the desks been wiped off?","Are the kitchen counters clean?","Is the kitchen sink clean?","Are the kitchen cabinets clean?","Are the office doors clean?","Has all metal in the office been cleaned?"];
+var escalatorElevatorQ = ["Have the escalator landings been swept?","Have the escalator landings been mopped and scrubbed?","Have the elevator lobbies been vacuumed?","Has the trash been taken out from elevator lobbies?","Has the recycling been taken out from elevator lobbies?","Have the desks in the elevator lobbies been cleaned?"];
+var suiteMainQ = ["Has the carpet been vacuumed?","Have the risers been vacuumed or swept and mopped?","Have the tables been cleaned?","Have the chairs been cleaned?","Have the stools been cleaned?","Have the drink rails been cleaned?","Have the counters been cleaned?","Have the cabinets been cleaned?","Has the glass been cleaned inside?","Has the glass been cleaned outside?"];
+var clubMainQ = ["Has the carpet been vacuumed?","Has the floor been swept?","Has the floor been mopped?","Has the terrazzo been buffed?","Have the tables been cleaned and dusted?","Have the chairs been cleaned?","Have all surfaces been cleaned and dusted?","Are all trash cans empty with new liners?","Are all recycle cans empty?","Are the trash and recycle cans clean?"];
+var diningQ = ["Has the floor been swept?","Has the floor been mopped?","Have the tables been cleaned?","Have the chairs been cleaned?","Have all surfaces been cleaned and dusted?","Has the trash been taken out?","Has the recycling been taken out?"];
+
+function S(n,c){return{name:n,categories:c};}
+function C(n,q){return{name:n,questions:q.slice()};}
+
+var DATA={levels:[]};
+
+// BUILDING EXTERIOR (index 0)
+(function(){var s=[];
+s.push(S("Outside M&T Bank Stadium and OPACY",[C("General",trashAreaQ)]));
+s.push(S("Ravens Walk",[C("General",trashAreaQ)]));
+["B","C","D","E","F","G","H","R","N","O"].forEach(function(l){s.push(S("Parking Lot "+l,[C("General",trashAreaQ)]));});
+s.push(S("Light Rail Bridge and Station",[C("General",trashAreaQ)]));
+s.push(S("Employee Shuttle Pickup Area",[C("General",["Has the trash been picked up from the ground?"])]));
+DATA.levels.push({name:"Building Exterior",spaces:s});
+})();
+
+// SERVICE LEVEL (index 1)
+(function(){var s=[];
+var svcClubs = ["Raven Club","Trust Club","Legends Club"];
+svcClubs.forEach(function(c){
+  s.push(S(c,[
+    C("Main Area",clubMainQ.concat(["Have the outdoor field seats been cleaned?","Has the carpet been extracted?"])),
+    C("Bathroom",getBathroomQ(c,"Service Level"))
+  ]));
+});
+s.push(S("Champions Club",[
+  C("Main Area",clubMainQ.concat(["Has the carpet been extracted?"])),
+  C("Bathroom",getBathroomQ("Champions Club","Service Level"))
+]));
+var lockerMainQ=["Has the floor been cleaned?","Has the carpet been vacuumed?","Has the carpet been extracted as needed?","Have the lockers been cleaned and dusted inside?","Have the lockers been cleaned and dusted outside?","Are the doors clean?","Are the kickplates clean?","Are the nameplates clean?"];
+["Ravens Locker Room","Ravens Auxiliary Locker Room","Visitors 1 Locker Room","Visitors 2 Locker Room","Chain Crew Locker Room","Officials Locker Room 1","Officials Locker Room 2"].forEach(function(lr){
+  s.push(S(lr,[
+    C("Main Area",lockerMainQ.concat(["Has the carpet been extracted?"])),
+    C("Bathroom",getBathroomQ(lr,"Service Level"))
+  ]));
+});
+["Ravens Office","MSA Office","SAFE Office","Levy Office","ABM Office"].forEach(function(o){
+  s.push(S(o,[C("Main Area",officeQ.concat(["Has the carpet been extracted?"]))]));
+});
+s.push(S("Service Hallway & N/S Tunnels",[C("General",["Has the hallway floor been scrubbed?","Has all trash been taken out?","Has all recycling been taken out?","Have the trash and recycle cans been wiped clean?","Has the trash been picked up from the ground?"])]));
+s.push(S("Trash Dock",[C("General",["Is the top floor clean?","Is the bottom floor clean?","Has all trash and cardboard been picked up?","Has the floor been scrubbed?","Has the floor under the dumpster been hosed and scrubbed?","Has all cardboard been placed in the compactor?","Has the compactor been emptied if full?"])]));
+["Bathroom by SAFE Office","Bathroom by ABM Office","Bathroom Inside Ravens Office","North Tunnel Bathroom","South Tunnel Bathroom","50-Yard Tunnel Bathroom"].forEach(function(br){
+  s.push(S(br,[C("Bathroom",getBathroomQ(br,"Service Level"))]));
+});
+DATA.levels.push({name:"Service Level",spaces:s});
+})();
+
+// MAIN CONCOURSE (index 2)
+(function(){var s=[];
+s.push(S("Concourse & Seating Bowl (Sections 100-153)",[C("General",concourseQ)]));
+s.push(S("Ramps and Stairs",[C("General",rampsStairsQ)]));
+["Ticket Office 109","Ticket Office 144"].forEach(function(t){
+  s.push(S(t,[C("General",["Has the carpet been vacuumed?","Has the carpet been extracted?","Has the trash been taken out?","Has the recycling been taken out?","Have the desks been cleaned?","Have all surfaces been cleaned?"])]));
+});
+["First Aid / Guest Services 100","First Aid / Guest Services 127"].forEach(function(f){s.push(S(f,[C("General",["Has the floor been swept and mopped?","Has the bathroom been cleaned?","Has the bathroom been stocked?","Have all surfaces been cleaned?"])]));});
+s.push(S("Miller Lite Gatehouse",[C("General",["Has the floor been swept?","Has the floor been scrubbed?","Have the tables been cleaned?","Have the chairs been cleaned?","Have all surfaces been cleaned?","Has the bathroom been cleaned?","Has the bathroom been stocked?"])]));
+["Female Restroom 102","Male Restroom 105","Female Restroom 106","Female Restroom 108","Male Restroom 112","Female Restroom 114","Male Restroom 117","Female Restroom 121","Male Restroom 125","Female Restroom 128","Male Restroom 132","Female Restroom 136","Male Restroom 139","Female Restroom 141","Male Restroom 144","Female Restroom 148","Male Restroom 151","Family Restroom 100","Family Restroom 127"].forEach(function(r){
+  s.push(S(r,[C("Bathroom",getBathroomQ(r,"Main Concourse"))]));
+});
+s.push(S("Escalator and Elevator Landings / Lobbies",[C("General",escalatorElevatorQ)]));
+DATA.levels.push({name:"Main Concourse",spaces:s});
+})();
+
+// CLUB LEVEL (200) (index 3)
+(function(){var s=[];
+s.push(S("Concourse & Seating Bowl (Sections 200-253)",[C("General",["Has all trash been picked up?","Has the area been blown out?","Has the area been swept?","Are all trash cans empty with new liners?","Are all recycle cans empty?","Are the trash and recycle cans clean?","Has the concourse carpet been vacuumed?","Has the carpet been extracted?","Has the terrazzo been swept and mopped?","Have all tables been cleaned?","Have all chairs been cleaned?","Have all surfaces been cleaned?"])]));
+s.push(S("Ramps and Stairs",[C("General",rampsStairsQ)]));
+s.push(S("First Aid 204",[C("General",["Has the floor been swept and mopped?","Has the bathroom been cleaned?","Has the bathroom been stocked?"])]));
+["Male Restroom 201","Female Restroom 202","Male Restroom 203","Female Restroom 204","Male Restroom 207","Female Restroom 208","Female Restroom 210","Female Restroom 216","Male Restroom 219","Female Restroom 220","Male Restroom 223","Female Restroom 224","Male Restroom 225","Female Restroom 226","Male Restroom 227","Female Restroom 228","Male Restroom 229","Female Restroom 230","Male Restroom 233","Female Restroom 234","Female Restroom 237","Female Restroom 243","Male Restroom 245","Female Restroom 246","Male Restroom 249","Female Restroom 250","Male Restroom 251","Female Restroom 252","Family Restroom 219"].forEach(function(r){
+  s.push(S(r,[C("Bathroom",getBathroomQ(r,"Club Level (200)"))]));
+});
+s.push(S("Escalator and Elevator Landings / Lobbies",[C("General",escalatorElevatorQ)]));
+DATA.levels.push({name:"Club Level (200)",spaces:s});
+})();
+
+// SUITE LEVEL (300, 400) (index 4)
+(function(){var s=[],i;
+for(i=300;i<=375;i++){
+  s.push(S("Suite "+i+"a",[C("Main Area",suiteMainQ.concat(["Has the carpet been extracted?"])),C("Bathroom",getBathroomQ("Suite "+i+"a","Suite Level (300, 400)"))]));
+}
+for(i=400;i<=451;i++){
+  s.push(S("Suite "+i+"a",[C("Main Area",suiteMainQ.concat(["Has the carpet been extracted?"])),C("Bathroom",getBathroomQ("Suite "+i+"a","Suite Level (300, 400)"))]));
+}
+for(i=1;i<=5;i++){
+  s.push(S("Corner Suite "+i,[C("Main Area",suiteMainQ.concat(["Has the carpet been extracted?"])),C("Bathroom",getBathroomQ("Corner Suite "+i,"Suite Level (300, 400)"))]));
+}
+s.push(S("Suite Balconies",[C("General",["Has the trash been picked up?","Has the area been swept?","Has the area been blown out?"])]));
+s.push(S("Hallways",[C("General",["Has the carpet been vacuumed?","Has the carpet been extracted?","Have the wooden floors been swept and mopped?"])]));
+s.push(S("Elevator Lobbies",[C("General",["Has the carpet been vacuumed?","Has the carpet been extracted?","Has the trash been taken out?","Has the recycling been taken out?"])]));
+s.push(S("Ramps and Stairs",[C("General",rampsStairsQ)]));
+s.push(S("Ticket Office (300)",[C("Main Area",officeQ.concat(["Has the carpet been extracted?"]))]));
+s.push(S("Relentless Office (400)",[C("Main Area",officeQ.concat(["Has the carpet been extracted?","Have the glass doors been cleaned inside?","Have the glass doors been cleaned outside?"]))]));
+["Bathroom outside Ticket Office (300)","Bathroom outside Relentless Office (400)"].forEach(function(br){
+  s.push(S(br,[C("Bathroom",getBathroomQ(br,"Suite Level (300, 400)"))]));
+});
+DATA.levels.push({name:"Suite Level (300, 400)",spaces:s});
+})();
+
+// UPPER CONCOURSE (index 5)
+(function(){var s=[];
+s.push(S("Concourse & Seating Bowl (Sections 500-553)",[C("General",concourseQ)]));
+s.push(S("Ramps and Stairs",[C("General",rampsStairsQ)]));
+["First Aid 518","First Aid 546"].forEach(function(f){s.push(S(f,[C("General",["Has the floor been swept and mopped?","Has the bathroom been cleaned?","Has the bathroom been stocked?"])]));});
+["Guest Services 500","Guest Services 526"].forEach(function(g){s.push(S(g,[C("General",["Has the floor been swept and mopped?","Have all surfaces been cleaned?"])]));});
+["Male Restroom 500","Female Restroom 502","Male Restroom 503","Male Restroom 510","Female Restroom 511","Male/Female Restroom 513","Male/Female Restroom 515","Male Restroom 515","Female Restroom 523","Male Restroom 524","Male Restroom 526","Female Restroom 527","Male Restroom 529","Female Restroom 530","Male Restroom 537","Female Restroom 538","Male/Female Restroom 540","Female Restroom 542","Male Restroom 543","Male Restroom 550","Female Restroom 551","Female Restroom 553","Family Restroom 511","Family Restroom 527","Family Restroom 538","Family Restroom 553"].forEach(function(r){
+  s.push(S(r,[C("Bathroom",getBathroomQ(r,"Upper Concourse"))]));
+});
+s.push(S("Escalator Landings and Elevator Lobbies",[C("General",["Have the escalator landings been swept?","Have the escalator landings been mopped and scrubbed?","Has the floor in the elevator lobbies been scrubbed?"])]));
+DATA.levels.push({name:"Upper Concourse",spaces:s});
+})();
+
+// PRESSURE WASH (index 6)
+(function(){var s=[];
+s.push(S("Exterior - Sidewalks and Outside Gates",[C("General",["Have the sidewalks been pressure washed?","Have the outside gates been pressure washed?"])]));
+s.push(S("Main Concourse - Sections 100-153",[C("General",["Has the concourse been pressure washed?","Has the seating bowl been pressure washed?"])]));
+s.push(S("Club Level - Sections 200-253 (Seating Bowl)",[C("General",["Has all trash been picked up?","Has the area been blown out?","Has the area been swept?","Has the seating bowl been power washed?"])]));
+s.push(S("Suite Balconies (300a-375a, 400a-451a, Corner Suites)",[C("General",["Have the suite balconies been pressure washed?"])]));
+s.push(S("Upper Concourse - Sections 500-553",[C("General",["Has the concourse been pressure washed?","Has the seating bowl been pressure washed?"])]));
+s.push(S("All Ramps and Stairs (Service Level to 500 Level)",[C("General",["Have all ramps been pressure washed?","Have all stairs been pressure washed?"])]));
+DATA.levels.push({name:"Pressure Wash",spaces:s});
+})();
+
+// LEVEL P (index 7)
+(function(){var s=[];
+// Blackwing
+var bwMainQ = clubMainQ.concat(["Have the outdoor field seats been cleaned?","Has the carpet been extracted?"]);
+s.push(S("Blackwing Main Area",[C("Main Area",bwMainQ)]));
+s.push(S("Blackwing Bathroom",[C("Bathroom",getBathroomQ("Blackwing Bathroom","Level P"))]));
+var bwSuiteMainQ = suiteMainQ.concat(["Has the carpet been extracted?"]);
+for(var i=1;i<=10;i++){
+  var sname = "Suite "+i;
+  s.push(S(sname,[C("Main Area",bwSuiteMainQ),C("Bathroom",getBathroomQ("Blackwing "+sname,"Level P"))]));
+}
+s.push(S("Blackwing Dining Room",[C("Dining Room",diningQ)]));
+s.push(S("Blackwing Special Rooms",[C("Main Area",officeQ)]));
+s.push(S("Blackwing Hallways",[C("General",["Has the carpet been vacuumed?","Has the carpet been extracted?","Have the wooden floors been swept and mopped?"])]));
+s.push(S("Blackwing Lounge Area",[C("General",["Has the carpet been vacuumed?","Has the carpet been extracted?","Have all surfaces been cleaned?","Have the tables been cleaned?","Have the chairs been cleaned?"])]));
+// Control Room
+s.push(S("Control Room Main Area",[C("Main Area",officeQ.concat(["Has the carpet been extracted?"]))]));
+s.push(S("Control Room Bathroom",[C("Bathroom",getBathroomQ("Control Room Bathroom","Level P"))]));
+s.push(S("Control Room Dining Room",[C("Dining Room",diningQ)]));
+s.push(S("Control Room Special Rooms",[C("Main Area",officeQ)]));
+DATA.levels.push({name:"Level P",spaces:s});
+})();
+
+// ============================================================
+// SCROLL HELPER - offsets for sticky header
+// ============================================================
+function scrollToCard(el){
+  if(!el)return;
+  var headerH=document.querySelector('.header')?document.querySelector('.header').offsetHeight:70;
+  var y=el.getBoundingClientRect().top+window.pageYOffset-headerH-10;
+  window.scrollTo({top:y,behavior:'smooth'});
+}
+
+// ============================================================
+// STATE & REFS
+// ============================================================
+var completedSpaces=[];
+var currentAnswers={};
+var currentPhotos={};
+var currentNotes={};
+var currentGeneralNotes=[];
+var selectedLevelIdx=-1;
+var currentSpaceIdx=-1;
+var pausedSpaces={};
+
+// Set today's date
+try{document.getElementById('event-date').valueAsDate=new Date();}catch(e){document.getElementById('event-date').value=new Date().toISOString().split('T')[0];}
+
+// ============================================================
+// LEVEL & SPACE SELECTION
+// ============================================================
+function selectLevel(idx,btn){
+  selectedLevelIdx=idx;
+  var allBtns=document.getElementById('level-grid').getElementsByTagName('button');
+  for(var i=0;i<allBtns.length;i++) allBtns[i].className='level-btn';
+  if(btn) btn.className='level-btn active';
+
+  var level=DATA.levels[idx];
+  var sel=document.getElementById('space-select');
+  var html='<option value="">-- Select Space ('+level.spaces.length+') --</option>';
+  for(var j=0;j<level.spaces.length;j++){
+    var pauseKey=idx+'_'+j;
+    var indicator=pausedSpaces[pauseKey]?' \u23F8':'';
+    html+='<option value="'+j+'">'+indicator+level.spaces[j].name+'</option>';
+  }
+  sel.innerHTML=html;
+
+  document.getElementById('space-card-title').textContent='Select Space \u2014 '+level.name;
+  document.getElementById('selection-card').className='card';
+  document.getElementById('questions-card').className='card hidden';
+  document.getElementById('score-card').className='card hidden';
+
+  updateInProgressCard();
+  setTimeout(function(){scrollToCard(document.getElementById('selection-card'));},100);
+}
+
+function spaceChanged(val){
+  if(val!=='' && selectedLevelIdx>=0){
+    loadSpace(selectedLevelIdx,parseInt(val));
+  }else{
+    document.getElementById('questions-card').className='card hidden';
+    document.getElementById('score-card').className='card hidden';
+  }
+}
+
+// ============================================================
+// IN-PROGRESS (PAUSE/RESUME)
+// ============================================================
+function getPauseKey(li,si){return li+'_'+si;}
+
+function pauseCurrentSpace(){
+  if(selectedLevelIdx<0||currentSpaceIdx<0){alert('No space selected.');return;}
+  var key=getPauseKey(selectedLevelIdx,currentSpaceIdx);
+  // Gather current general notes from DOM
+  gatherGeneralNotesFromDOM();
+  pausedSpaces[key]={
+    answers:JSON.parse(JSON.stringify(currentAnswers)),
+    photos:JSON.parse(JSON.stringify(currentPhotos)),
+    notes:JSON.parse(JSON.stringify(currentNotes)),
+    generalNotes:JSON.parse(JSON.stringify(currentGeneralNotes)),
+    levelIdx:selectedLevelIdx,
+    spaceIdx:currentSpaceIdx,
+    levelName:DATA.levels[selectedLevelIdx].name,
+    spaceName:DATA.levels[selectedLevelIdx].spaces[currentSpaceIdx].name
+  };
+
+  // Reset UI
+  document.getElementById('space-select').value='';
+  document.getElementById('questions-card').className='card hidden';
+  document.getElementById('score-card').className='card hidden';
+  currentAnswers={};currentPhotos={};currentNotes={};currentGeneralNotes=[];currentSpaceIdx=-1;
+
+  // Refresh dropdown to show pause indicator
+  selectLevel(selectedLevelIdx,document.getElementById('level-grid').getElementsByTagName('button')[selectedLevelIdx]);
+  updateInProgressCard();
+  saveProg();
+  setTimeout(function(){scrollToCard(document.getElementById('selection-card'));},100);
+}
+
+function resumePausedSpace(key){
+  var paused=pausedSpaces[key];
+  if(!paused)return;
+  selectedLevelIdx=paused.levelIdx;
+  // Highlight the level button
+  var allBtns=document.getElementById('level-grid').getElementsByTagName('button');
+  for(var i=0;i<allBtns.length;i++) allBtns[i].className='level-btn';
+  if(allBtns[selectedLevelIdx]) allBtns[selectedLevelIdx].className='level-btn active';
+
+  // Rebuild dropdown
+  var level=DATA.levels[selectedLevelIdx];
+  var sel=document.getElementById('space-select');
+  var html='<option value="">-- Select Space ('+level.spaces.length+') --</option>';
+  for(var j=0;j<level.spaces.length;j++){
+    var pk=selectedLevelIdx+'_'+j;
+    var indicator=pausedSpaces[pk]?' \u23F8':'';
+    html+='<option value="'+j+'">'+indicator+level.spaces[j].name+'</option>';
+  }
+  sel.innerHTML=html;
+  document.getElementById('space-card-title').textContent='Select Space \u2014 '+level.name;
+  document.getElementById('selection-card').className='card';
+
+  // Load the space with paused data
+  loadSpace(paused.levelIdx,paused.spaceIdx,paused);
+  sel.value=paused.spaceIdx;
+}
+
+function updateInProgressCard(){
+  var keys=[];
+  for(var k in pausedSpaces){
+    if(pausedSpaces.hasOwnProperty(k)){
+      // Only show paused spaces for the currently selected level
+      if(pausedSpaces[k].levelIdx===selectedLevelIdx) keys.push(k);
+    }
+  }
+  var allKeys=[];
+  for(var ak in pausedSpaces){if(pausedSpaces.hasOwnProperty(ak)) allKeys.push(ak);}
+  var card=document.getElementById('inprogress-card');
+  var list=document.getElementById('inprogress-list');
+  document.getElementById('inprogress-count').textContent=allKeys.length;
+  if(allKeys.length===0){card.className='card hidden';return;}
+  card.className='card';
+  list.innerHTML='';
+  // Show all paused spaces grouped
+  for(var m=0;m<allKeys.length;m++){
+    var ps=pausedSpaces[allKeys[m]];
+    var div=document.createElement('div');
+    div.className='inprogress-item';
+    div.innerHTML='<div><strong>'+escH(ps.spaceName)+'</strong><br><small style="color:#7f8c8d">'+escH(ps.levelName)+'</small></div><button type="button" onclick="resumePausedSpace(\''+allKeys[m]+'\')">Resume</button>';
+    list.appendChild(div);
+  }
+}
+
+// ============================================================
+// GENERAL NOTES (multiple entries with photos)
+// ============================================================
+function addGeneralNote(){
+  var entry={id:'gn_'+Date.now()+'_'+Math.floor(Math.random()*1000),text:'',photo:null,timestamp:new Date().toLocaleString()};
+  currentGeneralNotes.push(entry);
+  renderGeneralNotes();
+}
+
+function removeGeneralNote(idx){
+  currentGeneralNotes.splice(idx,1);
+  renderGeneralNotes();
+}
+
+function renderGeneralNotes(){
+  var container=document.getElementById('general-notes-container');
+  container.innerHTML='';
+  for(var i=0;i<currentGeneralNotes.length;i++){
+    var entry=currentGeneralNotes[i];
+    var div=document.createElement('div');
+    div.className='general-note-entry';
+    var html='<div class="note-timestamp">'+escH(entry.timestamp)+'</div>';
+    html+='<button type="button" class="note-remove" onclick="removeGeneralNote('+i+')">&times;</button>';
+    html+='<label class="photo-btn" style="margin-bottom:6px" onclick="document.getElementById(\'gnph_'+i+'\').click()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="13" r="4"/></svg> Take Photo</label>';
+    html+='<input type="file" id="gnph_'+i+'" accept="image/*" capture="environment" style="display:none" onchange="addGeneralNotePhoto('+i+',this)">';
+    if(entry.photo){
+      html+='<div class="note-photo-preview"><img src="'+entry.photo+'"></div>';
+    }
+    html+='<textarea rows="2" placeholder="Note details..." style="font-size:14px;margin-top:6px" oninput="updateGeneralNoteText('+i+',this.value)">'+escH(entry.text)+'</textarea>';
+    div.innerHTML=html;
+    container.appendChild(div);
+  }
+}
+
+function addGeneralNotePhoto(idx,input){
+  if(!input.files||!input.files[0])return;
+  var reader=new FileReader();
+  var capturedIdx=idx;
+  reader.onload=function(e){
+    if(currentGeneralNotes[capturedIdx]){
+      currentGeneralNotes[capturedIdx].photo=e.target.result;
+      renderGeneralNotes();
+    }
+  };
+  reader.readAsDataURL(input.files[0]);
+  input.value='';
+}
+
+function updateGeneralNoteText(idx,val){
+  if(currentGeneralNotes[idx]) currentGeneralNotes[idx].text=val;
+}
+
+function gatherGeneralNotesFromDOM(){
+  // Text values are kept updated via oninput, photos via addGeneralNotePhoto
+  // Nothing additional needed since we bind inline
+}
+
+// ============================================================
+// LOAD SPACE
+// ============================================================
+function loadSpace(levelIdx,spaceIdx,pausedData){
+  var space=DATA.levels[levelIdx].spaces[spaceIdx];
+  currentSpaceIdx=spaceIdx;
+  currentAnswers={};currentPhotos={};currentNotes={};currentGeneralNotes=[];
+
+  document.getElementById('space-title').textContent=space.name;
+  var container=document.getElementById('questions-container');
+  container.innerHTML='';
+
+  var qNum=0;
+  for(var ci=0;ci<space.categories.length;ci++){
+    var category=space.categories[ci];
+    var catDiv=document.createElement('div');
+    catDiv.className='category-header';
+    catDiv.textContent=category.name;
+    container.appendChild(catDiv);
+
+    for(var qi=0;qi<category.questions.length;qi++){
+      qNum++;
+      var qId='q'+qNum;
+      currentAnswers[qId]='yes';
+      var row=document.createElement('div');
+      row.className='question-row';
+      row.innerHTML='<div class="question-text"><span class="question-number">'+qNum+'</span>'+escH(category.questions[qi])+'</div><div class="btn-group"><button type="button" class="btn-yes active" onclick="setAns(\''+qId+'\',\'yes\',this)">YES</button><button type="button" class="btn-no" onclick="setAns(\''+qId+'\',\'no\',this)">NO</button><button type="button" class="btn-na" onclick="setAns(\''+qId+'\',\'na\',this)">N/A</button></div><div class="negative-fields" id="neg_'+qId+'"><div id="entries_'+qId+'"></div><label class="photo-btn" onclick="document.getElementById(\'ph_'+qId+'\').click()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="13" r="4"/></svg> Add Photo + Note</label><input type="file" id="ph_'+qId+'" accept="image/*" capture="environment" style="display:none" onchange="addPh(\''+qId+'\',this)"></div>';
+      container.appendChild(row);
+    }
+  }
+
+  // Restore paused data if available
+  if(pausedData){
+    // Restore answers
+    for(var aKey in pausedData.answers){
+      if(pausedData.answers.hasOwnProperty(aKey)){
+        currentAnswers[aKey]=pausedData.answers[aKey];
+      }
+    }
+    // Restore photos
+    for(var pKey in pausedData.photos){
+      if(pausedData.photos.hasOwnProperty(pKey)){
+        currentPhotos[pKey]=pausedData.photos[pKey];
+      }
+    }
+    // Restore notes
+    for(var nKey in pausedData.notes){
+      if(pausedData.notes.hasOwnProperty(nKey)){
+        currentNotes[nKey]=pausedData.notes[nKey];
+      }
+    }
+    // Restore general notes
+    if(pausedData.generalNotes){
+      currentGeneralNotes=pausedData.generalNotes;
+    }
+    // Remove from paused
+    var pauseKey=getPauseKey(pausedData.levelIdx,pausedData.spaceIdx);
+    delete pausedSpaces[pauseKey];
+    updateInProgressCard();
+    // Refresh dropdown
+    var level=DATA.levels[selectedLevelIdx];
+    var sel=document.getElementById('space-select');
+    var dhtml='<option value="">-- Select Space ('+level.spaces.length+') --</option>';
+    for(var dj=0;dj<level.spaces.length;dj++){
+      var dpk=selectedLevelIdx+'_'+dj;
+      var dind=pausedSpaces[dpk]?' \u23F8':'';
+      dhtml+='<option value="'+dj+'">'+dind+level.spaces[dj].name+'</option>';
+    }
+    sel.innerHTML=dhtml;
+    sel.value=spaceIdx;
+    // Apply restored answers to UI
+    applyRestoredState();
+  } else {
+    // Check if there is a paused version
+    var chkKey=getPauseKey(levelIdx,spaceIdx);
+    if(pausedSpaces[chkKey]){
+      var pd=pausedSpaces[chkKey];
+      for(var raKey in pd.answers){if(pd.answers.hasOwnProperty(raKey)) currentAnswers[raKey]=pd.answers[raKey];}
+      for(var rpKey in pd.photos){if(pd.photos.hasOwnProperty(rpKey)) currentPhotos[rpKey]=pd.photos[rpKey];}
+      for(var rnKey in pd.notes){if(pd.notes.hasOwnProperty(rnKey)) currentNotes[rnKey]=pd.notes[rnKey];}
+      if(pd.generalNotes) currentGeneralNotes=pd.generalNotes;
+      delete pausedSpaces[chkKey];
+      updateInProgressCard();
+      // Refresh dropdown
+      var lvl2=DATA.levels[selectedLevelIdx];
+      var sel2=document.getElementById('space-select');
+      var dhtml2='<option value="">-- Select Space ('+lvl2.spaces.length+') --</option>';
+      for(var dj2=0;dj2<lvl2.spaces.length;dj2++){
+        var dpk2=selectedLevelIdx+'_'+dj2;
+        var dind2=pausedSpaces[dpk2]?' \u23F8':'';
+        dhtml2+='<option value="'+dj2+'">'+dind2+lvl2.spaces[dj2].name+'</option>';
+      }
+      sel2.innerHTML=dhtml2;
+      sel2.value=spaceIdx;
+      applyRestoredState();
+    }
+  }
+
+  // Render general notes
+  renderGeneralNotes();
+
+  document.getElementById('questions-card').className='card';
+  document.getElementById('score-card').className='card';
+  updateScore();
+  setTimeout(function(){scrollToCard(document.getElementById('questions-card'));},100);
+}
+
+function applyRestoredState(){
+  // Apply answer states to buttons and show negative fields
+  for(var aKey in currentAnswers){
+    if(!currentAnswers.hasOwnProperty(aKey))continue;
+    var val=currentAnswers[aKey];
+    // Find the button group for this question
+    var negDiv=document.getElementById('neg_'+aKey);
+    if(!negDiv)continue;
+    var row=negDiv.parentElement;
+    var btns=row.querySelectorAll?row.querySelectorAll('.btn-group button'):[];
+    if(!btns.length){
+      // fallback for older browsers
+      var bg=row.getElementsByClassName('btn-group');
+      if(bg.length) btns=bg[0].getElementsByTagName('button');
+    }
+    for(var bi=0;bi<btns.length;bi++){
+      btns[bi].className=btns[bi].className.replace(/ active/g,'').replace(/active/g,'');
+      if((val==='yes'&&bi===0)||(val==='no'&&bi===1)||(val==='na'&&bi===2)){
+        btns[bi].className+=' active';
+      }
+    }
+    negDiv.className=val==='no'?'negative-fields show':'negative-fields';
+    // Restore photo+note entries
+    if(currentPhotos[aKey]&&currentPhotos[aKey].length>0){
+      renderEntries(aKey);
+    }
+  }
+}
+
+function setAns(qId,val,btn){
+  currentAnswers[qId]=val;
+  var btns=btn.parentElement.getElementsByTagName('button');
+  for(var i=0;i<btns.length;i++) btns[i].className=btns[i].className.replace(' active','').replace('active','');
+  btn.className+=' active';
+  document.getElementById('neg_'+qId).className=val==='no'?'negative-fields show':'negative-fields';
+  updateScore();
+}
+
+function updateScore(){
+  var total=0,pos=0;
+  for(var k in currentAnswers){
+    if(currentAnswers[k]==='yes'){total++;pos++;}
+    else if(currentAnswers[k]==='no'){total++;}
+  }
+  var pct=total>0?Math.round((pos/total)*100):100;
+  var c=document.getElementById('score-circle');
+  c.textContent=pct+'%';
+  c.style.background=pct>=90?'#27ae60':pct>=70?'#f39c12':'#e74c3c';
+}
+
+function addPh(qId,input){
+  if(!input.files||!input.files[0])return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    if(!currentPhotos[qId])currentPhotos[qId]=[];
+    var idx=currentPhotos[qId].length;
+    currentPhotos[qId].push({data:e.target.result,timestamp:new Date().toLocaleString(),note:''});
+    renderEntries(qId);
+  };
+  reader.readAsDataURL(input.files[0]);
+  input.value='';
+}
+
+function updateEntryNote(qId,idx,val){
+  if(currentPhotos[qId]&&currentPhotos[qId][idx]){
+    currentPhotos[qId][idx].note=val;
+  }
+}
+
+function removeEntry(qId,idx){
+  if(currentPhotos[qId]){
+    currentPhotos[qId].splice(idx,1);
+    renderEntries(qId);
+  }
+}
+
+function renderEntries(qId){
+  var c=document.getElementById('entries_'+qId);
+  c.innerHTML='';
+  var entries=currentPhotos[qId]||[];
+  for(var i=0;i<entries.length;i++){
+    var d=document.createElement('div');
+    d.style.cssText='display:flex;gap:10px;align-items:flex-start;padding:10px;background:#fff;border:1px solid #e8ecf1;border-radius:8px;margin-bottom:8px;position:relative';
+    d.innerHTML='<div style="flex-shrink:0"><img src="'+entries[i].data+'" style="width:90px;height:90px;object-fit:cover;border-radius:6px;border:1px solid #d1d8e0"><div style="font-size:10px;color:#7f8c8d;text-align:center;margin-top:2px">'+entries[i].timestamp+'</div></div><div style="flex:1"><textarea rows="2" placeholder="Describe what you see..." style="width:100%;font-size:14px;padding:8px;border:1.5px solid #d1d8e0;border-radius:6px;resize:vertical" oninput="updateEntryNote(\''+qId+'\','+i+',this.value)">'+escH(entries[i].note||'')+'</textarea></div><button type="button" onclick="removeEntry(\''+qId+'\','+i+')" style="position:absolute;top:-6px;right:-6px;width:24px;height:24px;background:#e74c3c;color:#fff;border:none;border-radius:50%;font-size:14px;cursor:pointer;line-height:24px;text-align:center">&times;</button>';
+    c.appendChild(d);
+  }
+}
+
+// ============================================================
+// SIGNATURE
+// ============================================================
+var sigCanvas,sigCtx,sigDrawing=false,sigReady=false;
+
+function initSig(){
+  if(sigReady)return;
+  sigCanvas=document.getElementById('signature-canvas');
+  sigCtx=sigCanvas.getContext('2d');
+  function doResize(){
+    var w=sigCanvas.parentElement.offsetWidth||sigCanvas.parentElement.clientWidth||300;
+    if(w<50)w=300;
+    sigCanvas.width=w;
+    sigCanvas.height=150;
+    sigCtx.strokeStyle='#1a3a5c';
+    sigCtx.lineWidth=2.5;
+    sigCtx.lineCap='round';
+    sigCtx.lineJoin='round';
+  }
+  setTimeout(doResize,50);
+  setTimeout(doResize,300);
+  window.addEventListener('resize',doResize);
+
+  function gp(e){var r=sigCanvas.getBoundingClientRect();var t=e.touches?e.touches[0]:e;return{x:t.clientX-r.left,y:t.clientY-r.top};}
+  sigCanvas.onmousedown=function(e){sigDrawing=true;var p=gp(e);sigCtx.beginPath();sigCtx.moveTo(p.x,p.y);e.preventDefault();};
+  sigCanvas.onmousemove=function(e){if(!sigDrawing)return;var p=gp(e);sigCtx.lineTo(p.x,p.y);sigCtx.stroke();e.preventDefault();};
+  sigCanvas.onmouseup=function(){sigDrawing=false;};
+  sigCanvas.onmouseleave=function(){sigDrawing=false;};
+  sigCanvas.ontouchstart=function(e){e.preventDefault();sigDrawing=true;var p=gp(e);sigCtx.beginPath();sigCtx.moveTo(p.x,p.y);};
+  sigCanvas.ontouchmove=function(e){e.preventDefault();if(!sigDrawing)return;var p=gp(e);sigCtx.lineTo(p.x,p.y);sigCtx.stroke();};
+  sigCanvas.ontouchend=function(){sigDrawing=false;};
+  sigReady=true;
+}
+
+function clearSignature(){if(sigCanvas&&sigCtx)sigCtx.clearRect(0,0,sigCanvas.width,sigCanvas.height);}
+
+function getSigData(){
+  if(!sigCanvas)return null;
+  var b=document.createElement('canvas');b.width=sigCanvas.width;b.height=sigCanvas.height;
+  return sigCanvas.toDataURL()===b.toDataURL()?null:sigCanvas.toDataURL();
+}
+
+// ============================================================
+// SAVE
+// ============================================================
+function saveCurrentSpace(){
+  var li=selectedLevelIdx,si=parseInt(document.getElementById('space-select').value);
+  if(li<0||isNaN(si)){alert('Please select a level and space.');return;}
+  var level=DATA.levels[li],space=level.spaces[si];
+  var total=0,pos=0;
+  for(var k in currentAnswers){if(currentAnswers[k]==='yes'){total++;pos++;}else if(currentAnswers[k]==='no')total++;}
+  var pct=total>0?Math.round((pos/total)*100):100;
+
+  var qNum=0;
+  var cats=[];
+  for(var ci=0;ci<space.categories.length;ci++){
+    var cat=space.categories[ci];
+    var qs=[];
+    for(var qi=0;qi<cat.questions.length;qi++){
+      qNum++;var qId='q'+qNum;
+      qs.push({question:cat.questions[qi],answer:currentAnswers[qId]||'yes',photos:currentPhotos[qId]?JSON.parse(JSON.stringify(currentPhotos[qId])):[]});
+    }
+    cats.push({name:cat.name,questions:qs});
+  }
+
+  // Gather general notes
+  gatherGeneralNotesFromDOM();
+
+  completedSpaces.push({levelName:level.name,spaceName:space.name,score:pct,totalQuestions:total,positiveAnswers:pos,categories:cats,generalNotes:JSON.parse(JSON.stringify(currentGeneralNotes)),timestamp:new Date().toLocaleString()});
+
+  // Remove from paused if it was there
+  var pauseKey=getPauseKey(li,si);
+  if(pausedSpaces[pauseKey]) delete pausedSpaces[pauseKey];
+
+  updateCompleted();
+  updateInProgressCard();
+  saveProg();
+
+  document.getElementById('space-select').value='';
+  document.getElementById('questions-card').className='card hidden';
+  document.getElementById('score-card').className='card hidden';
+  currentAnswers={};currentPhotos={};currentNotes={};currentGeneralNotes=[];currentSpaceIdx=-1;
+
+  // Refresh dropdown to remove pause indicator if needed
+  if(selectedLevelIdx>=0){
+    var lvl=DATA.levels[selectedLevelIdx];
+    var sel=document.getElementById('space-select');
+    var dh='<option value="">-- Select Space ('+lvl.spaces.length+') --</option>';
+    for(var dj=0;dj<lvl.spaces.length;dj++){
+      var dpk=selectedLevelIdx+'_'+dj;
+      var dind=pausedSpaces[dpk]?' \u23F8':'';
+      dh+='<option value="'+dj+'">'+dind+lvl.spaces[dj].name+'</option>';
+    }
+    sel.innerHTML=dh;
+  }
+
+  setTimeout(function(){scrollToCard(document.getElementById('selection-card'));},100);
+}
+
+function updateCompleted(){
+  var list=document.getElementById('completed-spaces-list');
+  var n=completedSpaces.length;
+  document.getElementById('completed-count').textContent=n;
+  document.getElementById('float-count').textContent=n;
+  document.getElementById('completed-card').className=n>0?'card':'card hidden';
+  document.getElementById('float-counter').style.display=n>0?'flex':'none';
+  if(n>0) setTimeout(function(){initSig();},100);
+  list.innerHTML='';
+  for(var i=0;i<n;i++){
+    var sp=completedSpaces[i];
+    var sc=sp.score>=90?'#27ae60':sp.score>=70?'#f39c12':'#e74c3c';
+    var li=document.createElement('li');
+    li.innerHTML='<div><strong>'+escH(sp.spaceName)+'</strong><br><small style="color:#7f8c8d">'+escH(sp.levelName)+' &bull; '+sp.timestamp+'</small></div><div style="display:flex;align-items:center;gap:8px"><span class="space-score" style="background:'+sc+'">'+sp.score+'%</span><button type="button" class="remove-btn" onclick="removeSpace('+i+')">&times;</button></div>';
+    list.appendChild(li);
+  }
+}
+
+function removeSpace(idx){if(confirm('Remove?')){completedSpaces.splice(idx,1);updateCompleted();saveProg();}}
+
+// ============================================================
+// STORAGE
+// ============================================================
+function saveProg(){try{localStorage.setItem('qc_prog',JSON.stringify({en:document.getElementById('event-name').value,ed:document.getElementById('event-date').value,insp:document.getElementById('inspector-name').value,cs:completedSpaces,ps:pausedSpaces}));}catch(e){}}
+function checkProg(){try{var d=JSON.parse(localStorage.getItem('qc_prog'));if(d&&((d.cs&&d.cs.length>0)||(d.ps&&Object.keys(d.ps).length>0)))document.getElementById('resume-banner').className='resume-banner';}catch(e){}}
+function resumeProgress(){try{var d=JSON.parse(localStorage.getItem('qc_prog'));if(d){document.getElementById('event-name').value=d.en||'';document.getElementById('event-date').value=d.ed||'';document.getElementById('inspector-name').value=d.insp||'';completedSpaces=d.cs||[];pausedSpaces=d.ps||{};updateCompleted();updateInProgressCard();}}catch(e){}document.getElementById('resume-banner').className='resume-banner hidden';}
+function clearSavedProgress(){try{localStorage.removeItem('qc_prog');}catch(e){}document.getElementById('resume-banner').className='resume-banner hidden';}
+checkProg();
+
+// ============================================================
+// REPORT - HTML (not PDF)
+// ============================================================
+function showReport(){
+  if(completedSpaces.length===0){alert('No completed inspections.');return;}
+  var en=document.getElementById('event-name').value||'N/A';
+  var ed=document.getElementById('event-date').value||'N/A';
+  var insp=document.getElementById('inspector-name').value||'N/A';
+  var sig=getSigData();
+  var tQ=0,tP=0;
+  for(var i=0;i<completedSpaces.length;i++){tQ+=completedSpaces[i].totalQuestions;tP+=completedSpaces[i].positiveAnswers;}
+  var os=tQ>0?Math.round((tP/tQ)*100):100;
+  var oc=os>=90?'#27ae60':os>=70?'#f39c12':'#e74c3c';
+
+  var h='<div id="rc" style="background:#fff;padding:16px;margin:0;font-family:-apple-system,sans-serif;color:#2c3e50;width:100%;box-sizing:border-box">';
+  h+='<div style="text-align:center;padding:0 0 12px;border-bottom:3px solid #1a3a5c;margin-bottom:16px"><h1 style="font-size:20px;color:#1a3a5c;margin:0">QUALITY CONTROL ASSURANCE REPORT</h1><p style="font-size:13px;color:#4a5568;margin:4px 0 0">M&T Bank Stadium &bull; ABM</p>';
+  h+='<div style="margin-top:10px;font-size:13px"><strong>Event:</strong> '+escH(en)+' &bull; <strong>Date:</strong> '+escH(ed)+'<br><strong>Inspector:</strong> '+escH(insp)+' &bull; <strong>Spaces:</strong> '+completedSpaces.length+'</div>';
+  h+='<div style="margin-top:10px"><span style="display:inline-block;padding:6px 16px;border-radius:8px;font-size:16px;font-weight:800;color:#fff;background:'+oc+'">Overall: '+os+'%</span></div></div>';
+
+  var byLev={};
+  for(var i=0;i<completedSpaces.length;i++){var sp=completedSpaces[i];if(!byLev[sp.levelName])byLev[sp.levelName]=[];byLev[sp.levelName].push(sp);}
+
+  for(var lname in byLev){
+    h+='<h2 style="color:#1a3a5c;font-size:16px;margin:20px 0 8px;padding:6px 0;border-bottom:2px solid #1a3a5c">'+escH(lname)+'</h2>';
+    var spaces=byLev[lname];
+    for(var si=0;si<spaces.length;si++){
+      var sp=spaces[si];
+      var sc=sp.score>=90?'#27ae60':sp.score>=70?'#f39c12':'#e74c3c';
+      h+='<div style="margin-bottom:20px;padding:12px;border:1px solid #d1d8e0;border-radius:8px">';
+      h+='<h3 style="color:#1a3a5c;font-size:16px;border-bottom:2px solid #2e86de;padding-bottom:6px;margin:0 0 8px">'+escH(sp.spaceName)+' <span style="display:inline-block;padding:3px 10px;border-radius:6px;font-size:13px;font-weight:800;color:#fff;background:'+sc+'">'+sp.score+'%</span></h3>';
+      h+='<p style="font-size:11px;color:#7f8c8d;margin:0 0 8px">Inspected: '+sp.timestamp+'</p>';
+      for(var ci=0;ci<sp.categories.length;ci++){
+        var cat=sp.categories[ci];
+        h+='<div style="background:#e8ecf1;padding:6px 10px;border-radius:6px;margin:8px 0 4px;font-weight:700;color:#1a3a5c;font-size:12px;text-transform:uppercase">'+escH(cat.name)+'</div>';
+        for(var qi=0;qi<cat.questions.length;qi++){
+          var q=cat.questions[qi];
+          var ac=q.answer==='yes'?'#27ae60':q.answer==='no'?'#e74c3c':'#95a5a6';
+          var at=q.answer==='yes'?'YES':q.answer==='no'?'NO':q.answer==='na'?'N/A':'N/R';
+          h+='<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #f0f2f5;font-size:12px"><span style="flex:1">'+escH(q.question)+'</span><span style="color:'+ac+';font-weight:700;white-space:nowrap;margin-left:8px">'+at+'</span></div>';
+          if(q.answer==='no'){
+            if(q.photos&&q.photos.length>0){
+              for(var pi=0;pi<q.photos.length;pi++){
+                h+='<div style="display:flex;gap:10px;align-items:flex-start;margin:6px 0;padding:8px;background:#fef5f5;border-radius:6px;border:1px solid #f5c6cb">';
+                h+='<img src="'+q.photos[pi].data+'" style="width:120px;height:auto;max-height:160px;object-fit:cover;border-radius:4px;border:1px solid #d1d8e0;flex-shrink:0">';
+                h+='<div style="flex:1"><div style="font-size:10px;color:#7f8c8d;margin-bottom:4px">'+q.photos[pi].timestamp+'</div>';
+                if(q.photos[pi].note)h+='<p style="font-size:12px;color:#e74c3c;font-style:italic;margin:0"><strong>Note:</strong> '+escH(q.photos[pi].note)+'</p>';
+                h+='</div></div>';
+              }
+            }
+          }
+        }
+      }
+      // General notes - multiple entries
+      if(sp.generalNotes && sp.generalNotes.length && sp.generalNotes.length>0){
+        h+='<div style="margin-top:8px;padding:8px;background:#f8f9fa;border-radius:6px;font-size:12px"><strong>General Notes:</strong>';
+        for(var gni=0;gni<sp.generalNotes.length;gni++){
+          var gn=sp.generalNotes[gni];
+          h+='<div style="margin-top:6px;padding:6px;background:#fff;border:1px solid #e8ecf1;border-radius:4px">';
+          h+='<div style="font-size:10px;color:#7f8c8d;margin-bottom:3px">'+escH(gn.timestamp)+'</div>';
+          if(gn.photo){h+='<div style="margin-bottom:4px"><img src="'+gn.photo+'" style="width:200px;max-width:100%;height:auto;border-radius:4px;border:1px solid #d1d8e0"></div>';}
+          if(gn.text){h+='<div>'+escH(gn.text)+'</div>';}
+          h+='</div>';
+        }
+        h+='</div>';
+      } else if(typeof sp.generalNotes==='string' && sp.generalNotes){
+        // Backward compat with old single-string format
+        h+='<div style="margin-top:8px;padding:8px;background:#f8f9fa;border-radius:6px;font-size:12px"><strong>Notes:</strong> '+escH(sp.generalNotes)+'</div>';
+      }
+      h+='</div>';
+    }
+  }
+
+  h+='<div style="text-align:center;margin-top:16px;padding-top:12px;border-top:2px solid #e8ecf1">';
+  if(sig)h+='<p style="font-size:13px;color:#4a5568;margin-bottom:4px"><strong>Inspector Signature:</strong></p><img src="'+sig+'" style="max-width:250px;border-bottom:2px solid #2c3e50;padding-bottom:4px">';
+  h+='<p style="margin-top:10px;font-size:12px;color:#7f8c8d">'+escH(insp)+' &bull; '+escH(ed)+'</p></div></div>';
+
+  var rv=document.getElementById('report-view');
+  rv.innerHTML=h;
+  rv.style.display='block';
+  rv.style.padding='0';
+  rv.style.margin='0';
+  document.getElementById('inspection-form-wrapper').style.display='none';
+  document.getElementById('float-counter').style.display='none';
+
+  // Add action buttons OUTSIDE the report content
+  var btns=document.createElement('div');
+  btns.style.cssText='text-align:center;padding:16px;';
+  btns.innerHTML='<button type="button" class="btn-primary btn-success" style="display:inline-block;width:auto;padding:14px 28px;margin:4px;font-size:16px" onclick="openReport(this)">Download Report</button> <button type="button" class="btn-primary btn-secondary" style="display:inline-block;width:auto;padding:14px 24px;margin:4px;font-size:15px" onclick="closeReport()">Close Report</button>';
+  rv.appendChild(btns);
+  window.scrollTo(0,0);
+}
+
+function closeReport(){
+  var rv=document.getElementById('report-view');rv.style.display='none';rv.innerHTML='';
+  document.getElementById('inspection-form-wrapper').style.display='';
+  if(completedSpaces.length>0)document.getElementById('float-counter').style.display='flex';
+}
+
+// ============================================================
+// HTML REPORT (replaces PDF)
+// ============================================================
+function reportFileName(){
+  var en=(document.getElementById('event-name').value||'Event').replace(/[^a-zA-Z0-9 ]/g,'').trim().replace(/\s+/g,'_');
+  var ed=document.getElementById('event-date').value||'Date';
+  var ins=(document.getElementById('inspector-name').value||'Inspector').replace(/[^a-zA-Z0-9 ]/g,'').trim().replace(/\s+/g,'_');
+  return 'QC_Report_'+en+'_'+ed+'_'+ins;
+}
+
+function openReport(b){
+  if(b){b.textContent='Generating...';b.disabled=true;}
+  try{
+    var rc=document.getElementById('rc');
+    if(!rc){alert('No report content found.');if(b){b.textContent='Download Report';b.disabled=false;}return;}
+    var reportHTML='<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>'+escH(reportFileName())+' - QC Report</title><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,sans-serif;background:#fff;color:#2c3e50;font-size:14px;line-height:1.5;padding:0;margin:0}@media print{body{padding:0;margin:0}}</style></head><body>'+rc.innerHTML+'</body></html>';
+    var blob=new Blob([reportHTML],{type:'text/html;charset=utf-8'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url;
+    a.download=reportFileName()+'.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  }catch(e){
+    alert('Error generating report: '+e.message);
+  }
+  if(b){b.textContent='Download Report';b.disabled=false;}
+}
+
+function escH(s){if(!s)return'';var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+</script>
+</body>
+</html>
